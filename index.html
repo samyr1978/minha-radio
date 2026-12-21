@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Playlist Contínua</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: white; text-align: center; padding: 30px; }
+        .player-box { background: #1e1e1e; margin: 20px auto; padding: 20px; border-radius: 12px; max-width: 400px; }
+        audio { width: 100%; margin: 15px 0 10px 0; }
+        .controles { margin-bottom: 15px; }
+        button { background: #e53935; color: white; border: none; padding: 10px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #c62828; }
+        ul { list-style: none; padding: 0; text-align: left; }
+        li { padding: 10px; border-bottom: 1px solid #333; cursor: pointer; border-radius: 5px; }
+        li:hover { background: #2a2a2a; }
+        li.ativa { background: #1db954; color: black; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="player-box">
+        <h2 id="titulo-atual">Carregando...</h2>
+        
+        <audio id="player" controls></audio>
+
+        <div class="controles">
+            <button id="btn-stop">⏹ Stop</button>
+        </div>
+
+        <ul id="lista-musicas"></ul>
+    </div>
+
+    <script>
+        // 1. COLOQUE APENAS OS NOMES EXATOS DOS ARQUIVOS AQUI
+        const playlist = [
+            "George Michael[Not].mp3",
+            "George Michael[Not].mp3",
+            "George Michael[Not].mp3"
+        ];
+
+        let indiceAtual = 0;
+        const player = document.getElementById("player");
+        const titulo = document.getElementById("titulo-atual");
+        const listaEl = document.getElementById("lista-musicas");
+        const btnStop = document.getElementById("btn-stop");
+
+        // Remove o ".mp3" (ou outra extensão) para exibir um nome limpo
+        function formatarNome(nomeArquivo) {
+            return nomeArquivo.replace(/\.[^/.]+$/, "");
+        }
+
+        function carregarMusica(indice, tocarAgora = true) {
+            indiceAtual = indice;
+            const arquivo = playlist[indice];
+            player.src = arquivo;
+            titulo.textContent = formatarNome(arquivo);
+            atualizarListaVisual();
+            if (tocarAgora) {
+                player.play();
+            }
+        }
+
+        function atualizarListaVisual() {
+            listaEl.innerHTML = "";
+            playlist.forEach((arquivo, index) => {
+                const item = document.createElement("li");
+                item.textContent = formatarNome(arquivo);
+                if (index === indiceAtual) item.classList.add("ativa");
+                item.onclick = () => carregarMusica(index, true);
+                listaEl.appendChild(item);
+            });
+        }
+
+        // FUNÇÃO DO BOTÃO STOP
+        btnStop.addEventListener("click", () => {
+            player.pause();
+            player.currentTime = 0;
+        });
+
+        // EVENTO QUE FAZ TOCAR A PRÓXIMA AUTOMATICAMENTE
+        player.addEventListener("ended", () => {
+            indiceAtual++;
+            if (indiceAtual >= playlist.length) {
+                indiceAtual = 0; 
+            }
+            carregarMusica(indiceAtual, true);
+        });
+
+        // Prepara a primeira música ao abrir o site
+        carregarMusica(0, false);
+    </script>
+
+</body>
+</html>
