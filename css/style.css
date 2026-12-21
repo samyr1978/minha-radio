@@ -1,0 +1,62 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+
+.player-box {
+  background: #1e1e1e;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+}
+
+audio {
+  width: 100%;
+  margin: 15px 0 10px 0;
+}
+
+.controles {
+  margin-bottom: 15px;
+}
+
+button {
+  background: #e53935;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c62828;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+li {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+li:hover {
+  background: #2a2a2a;
+}
+
+li.ativa {
+  background: #1db954;
+  color: black;
+  font-weight: bold;
+}
