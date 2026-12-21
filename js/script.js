@@ -3,36 +3,18 @@ const catalogo = [
   {
     banda: "AC-DC",
     musicas: [
-      { 
-        arquivo: "Back In Black.mp3", 
-        thumb: "Back In Black.jpg",
-        youtubeId: "pAgnJDJN4VA" 
-      },
-      { 
-        arquivo: "Highway to Hell.mp3", 
-        thumb: "Highway to Hell.jpg",
-        youtubeId: "l482T0yNkeo" 
-      },
-      { 
-        arquivo: "Thunderstruck.mp3", 
-        thumb: "Thunderstruck.jpg",
-        youtubeId: "v2AC41dglnM" 
-      }
+      { arquivo: "Back In Black.mp3", thumb: "Back In Black.jpg", youtubeId: "pAgnJDJN4VA" },
+      { arquivo: "Highway to Hell.mp3", thumb: "Highway to Hell.jpg", youtubeId: "gEPmA3USJdI" },
+      { arquivo: "Thunderstruck.mp3", thumb: "Thunderstruck.jpg", youtubeId: "v2AC41dglnM" }
     ]
   },
   {
     banda: "Aerosmith",
     musicas: [
-      { 
-        arquivo: "I Don't Want To Miss A Thing.mp3", 
-        thumb: "I Don't Want To Miss A Thing.jpg",
-        youtubeId: "JkK8g6FMEXE" 
-      },
-      { 
-        arquivo: "Amazing.mp3", 
-        thumb: "Amazing.jpg",
-        youtubeId: "zSmOvYzSeaQ" 
-      }
+      { arquivo: "I Don't Want To Miss A Thing.mp3", thumb: "I Don't Want To Miss A Thing.jpg", youtubeId: "JkK8g6FMEXE" },
+      { arquivo: "Amazing.mp3", thumb: "Amazing.jpg", youtubeId: "zSmOvYzSeaQ" },
+      { arquivo: "Dream On.mp3", thumb: "Dream On.jpg", youtubeId: "iJDtukGW79Y" },
+      { arquivo: "Crazy.mp3", thumb: "Crazy.jpg", youtubeId: "rJpXr3w2bew" }
     ]
   }
 ];
@@ -51,10 +33,12 @@ catalogo.forEach(grupo => {
 });
 
 let indiceAtual = 0;
+
 const wallpaper = document.getElementById("wallpaper");
 const player = document.getElementById("player");
 const titulo = document.getElementById("titulo-atual");
 const listaEl = document.getElementById("lista-musicas");
+const btnPause = document.getElementById("btn-pause");
 const btnStop = document.getElementById("btn-stop");
 
 // Elementos da janela do YouTube
@@ -80,6 +64,7 @@ function abrirVideoYoutube(item) {
   }
 
   player.pause();
+
   ytTitulo.textContent = `${item.banda} - ${formatarNome(item.arquivo)}`;
   ytFrame.src = montarUrlEmbed(item.youtubeId);
   ytContainer.classList.remove("oculto");
@@ -148,12 +133,10 @@ function atualizarListaVisual() {
       btnYt.type = "button";
       btnYt.textContent = "▶ Vídeo";
       btnYt.classList.add("link-yt");
-
       btnYt.onclick = (e) => {
         e.stopPropagation();
         abrirVideoYoutube(item);
       };
-
       liMusica.appendChild(btnYt);
     }
 
@@ -162,11 +145,33 @@ function atualizarListaVisual() {
   });
 }
 
+// Botão de Pausar / Continuar
+btnPause.addEventListener("click", () => {
+  if (player.paused) {
+    fecharVideoYoutube();
+    player.play();
+  } else {
+    player.pause();
+  }
+});
+
+// Mantém o texto do botão sincronizado mesmo se pausar pela barra nativa do áudio
+player.addEventListener("play", () => {
+  btnPause.textContent = "⏸ Pausar";
+});
+
+player.addEventListener("pause", () => {
+  btnPause.textContent = "▶ Continuar";
+});
+
+// Botão de Stop
 btnStop.addEventListener("click", () => {
   player.pause();
   player.currentTime = 0;
+  btnPause.textContent = "▶ Tocar";
 });
 
+// Toca a próxima música automaticamente ao terminar
 player.addEventListener("ended", () => {
   indiceAtual++;
   if (indiceAtual >= playlist.length) {
@@ -177,4 +182,5 @@ player.addEventListener("ended", () => {
 
 if (playlist.length > 0) {
   carregarMusica(0, false);
+  btnPause.textContent = "▶ Tocar";
 }
